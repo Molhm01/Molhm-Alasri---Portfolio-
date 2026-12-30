@@ -1,47 +1,19 @@
-# Molhm Alasri — Engineering Portfolio
+# Molhm Alasri | Engineering portfolio
 
-Personal portfolio site. Electrical Engineering student at NJIT, focused on RF,
-embedded systems, electronics, and signal processing.
+[Live portfolio](https://molhm-alasri-portfolio.vercel.app/) · [Public résumé](https://molhm-alasri-portfolio.vercel.app/Molhm_Alasri_Resume.pdf)
 
-**Live:** _add your deployed URL here after the first deploy_
+Electrical engineering at NJIT, expected May 2029. Seeking Summer 2027 internships in hardware test, RF and embedded systems.
 
-## Contents
+- [ADS-B receiver](https://molhm-alasri-portfolio.vercel.app/ads-b.html) compares a Python decoder with dump1090 on the same recordings.
+- [Plant watering](https://molhm-alasri-portfolio.vercel.app/plant-watering.html) covers sensor troubleshooting, pump timing and enclosure design.
+- [Form validation](https://molhm-alasri-portfolio.vercel.app/internship-agent.html) links the browser extension and Internship Pilot repositories. Commit dates load from the public GitHub API when available.
 
-| File | Page |
-| --- | --- |
-| `index.html` | Homepage — 3D hero, projects, experience, skills, education, contact |
-| `ads-b.html` | Case study: Software-Defined Radio ADS-B Receiver |
-| `plant-watering.html` | Case study: Automated Plant-Watering System |
-| `uploads/` | Resume PDF and project photography |
+## Maintenance
 
-## Featured projects
+The four HTML pages are plain text with shared styles in `site.css` and optional enhancements in `site.js`. No build or secrets are needed. Preview with `python3 -m http.server 8000` and open http://localhost:8000.
 
-- **Software-Defined Radio ADS-B Receiver** — 1090 MHz receiver on an RTL-SDR with a
-  custom Python pipeline from raw IQ samples to decoded aircraft addresses, plus a live
-  map. Python, NumPy, FastAPI, Leaflet.
-- **Real-Time FIR Filter on FPGA** *(in progress)* — 8-tap low-pass FIR in Verilog on a
-  Xilinx Artix-7 with on-chip DDS generation, fixed-point MAC, and a UART stream to a
-  Python host. Verilog, Vivado, Basys 3.
-- **Internship Application Agent** *(in progress)* — Finds and scores engineering
-  internships against my profile, generates tailored application documents, and drives a
-  browser to fill employer forms with an observe / decide / act / verify loop. Never
-  submits on its own. [Repository](https://github.com/Molhm01/internship-application-agent)
-- **Automated Plant-Watering System** — Soil-moisture thresholds driving timed pump
-  cycles in an enclosure designed and 3D printed in-house. Arduino, C++, SolidWorks.
+Keep the public project URLs and section IDs stable. Update the relevant project page and its summary on `index.html` together. Verify all measurements against actual work. The radar is illustrative.
 
-## Deploying
+When replacing the public résumé, use the phone-free version and update both `Molhm_Alasri_Resume.pdf` and the legacy download at `uploads/media-1786347797242-lyk7.pdf`. Keep private application materials out of this repository.
 
-Static HTML — no build step, no dependencies. Every page is self-contained.
-
-Point any static host at the repository root:
-
-- **Vercel** — import the repo, framework preset **Other**, root directory `./`
-- **Netlify** — drag the folder onto [app.netlify.com/drop](https://app.netlify.com/drop)
-- **GitHub Pages** — Settings → Pages → deploy from `main`, folder `/ (root)`
-
-`index.html` must remain at the repository root for the homepage to resolve.
-
-## Contact
-
-- Email — molhmalasri7@gmail.com
-- LinkedIn — [molhm-alasri](https://www.linkedin.com/in/molhm-alasri/)
+For Vercel, use the repository root as a static site and main as the production branch. Check the production URL after each release.

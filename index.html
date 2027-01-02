@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Molhm Alasri | Electrical Engineering at NJIT</title><meta name="description" content="Electrical engineering student in Clifton, NJ. Explore my radio receiver, embedded control system, software testing and computer repair work.">
+<title>Molhm Alasri | Electrical Engineering at NJIT</title><meta name="description" content="Electrical engineering student in Clifton, NJ. Explore my radio receiver, embedded control system, digital logic and computer repair work.">
 <link rel="canonical" href="https://molhm-alasri-portfolio.vercel.app/">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
 <script defer src="site.js"></script></head>
@@ -13,7 +13,7 @@
 <div><small><i></i> Seeking a Summer 2027 internship</small>
 <h1>Molhm Alasri</h1>
 <div class="role">Electrical Engineering <em>/</em> NJIT</div>
-<p>I build and test electronic systems. My work ranges from decoding aircraft signals to finding out why a moisture sensor kept giving impossible readings.</p>
+<p>I build and test electronic systems. I’ve decoded aircraft signals and built a sensor-controlled pump. Now I’m working on the arithmetic circuits for an 8-bit CPU.</p>
 <div class="actions"><a class="button" href="#work">Explore projects ↓</a><a class="plain" href="https://github.com/Molhm01">GitHub ↗</a></div>
 </div>
 <figure><div class="radar"><div class="sweep"></div><img width="500" height="460" src="scope.svg" alt="Illustration of aircraft tracks on a radio receiver display"></div>
@@ -23,11 +23,15 @@
 <section id="work" class="wrap block"><small>Engineering portfolio</small><h2>Selected projects</h2><div class="cards">
 <a class="card" href="ads-b.html"><div class="photo p0"><img loading="lazy" src="uploads/media-1786347848239-c0vq.webp" alt="Aircraft map and receiver dashboard"></div>
 <div class="copy"><small>01 / RF & signal processing</small><h3>ADS-B radio receiver</h3><p>I wrote a Python decoder and checked its output against dump1090 using the same aircraft radio recordings.</p>
-<div class="stack">Python / NumPy / RTL-SDR</div><strong>View project <span>→</span></strong></div></a><a class="card" href="plant-watering.html"><div class="photo p1"><img loading="lazy" src="uploads/media-1786348171358-f8lq.webp" alt="CAD view of the enclosure and mounted electronics"></div>
-<div class="copy"><small>02 / Embedded systems</small><h3>Automated plant watering</h3><p>I tested four sampling intervals and traced erratic sensor readings to a faulty Arduino input.</p>
+<div class="stack">Python / NumPy / RTL-SDR</div><strong>View project <span>→</span></strong></div></a>
+<a class="card" href="ma-8.html"><div class="photo cpu-preview"><img loading="lazy" src="ma8-preview.svg" alt="One-bit half adder with separate sum and carry outputs"></div>
+<div class="copy"><small>02 / Digital logic · In progress</small><h3>MA-8 · 8-bit CPU</h3><p>My first circuit gave the wrong answer for 1 + 0. I traced the error to the output wiring. Try the corrected half adder with all four input pairs.</p>
+<div class="stack">CircuitVerse / XOR / AND</div><strong>Try the half adder <span>→</span></strong></div></a>
+<a class="card" href="plant-watering.html"><div class="photo p1"><img loading="lazy" src="uploads/media-1786348171358-f8lq.webp" alt="CAD view of the enclosure and mounted electronics"></div>
+<div class="copy"><small>03 / Embedded systems</small><h3>Automated plant watering</h3><p>I tested four sampling intervals and traced erratic sensor readings to a faulty Arduino input.</p>
 <div class="stack">C++ / Arduino / SolidWorks</div><strong>View project <span>→</span></strong></div></a><a class="card" href="internship-agent.html"><div class="photo p2"><img loading="lazy" src="uploads/pasted-1786785310441-0.png" alt="Internship Pilot project homepage"></div>
-<div class="copy"><small>03 / Software testing</small><h3>Browser form validation</h3><p>I used Playwright to check whether a form actually retained the values entered into it.</p>
-<div class="stack">Python / Playwright</div><strong>View project <span>→</span></strong></div></a>
+<div class="copy"><small>04 / Web development</small><h3>Internship Pilot</h3><p>I built a website to find internships, tailor résumés and cover letters, submit applications and track each one.</p>
+<div class="stack">Next.js / TypeScript / PostgreSQL</div><strong>View project <span>→</span></strong></div></a>
 </div></section>
 <section class="wrap block" id="experience"><small>Hands-on work</small><h2>Experience</h2>
 <article><small>Jul 2021 – Present</small><div><h3>Freelance PC builder and repair technician</h3><p>I diagnose desktop and laptop faults across memory, storage, graphics, power and cooling. After replacing a component, I check that the system runs reliably before it goes back to its owner.</p></div></article>
@@ -37,7 +41,7 @@
 <section class="wrap block" id="education"><small>Background</small><h2>Education & tools</h2>
 <article><small>Expected May 2029</small><div><h3>New Jersey Institute of Technology</h3><p>B.S. in Electrical Engineering. Coursework includes Circuits &amp; Systems I, Digital Design and Differential Equations. Member of IEEE and the Society of Hispanic Professional Engineers (SHPE).</p></div></article>
 <article><small>Sep 2025 – May 2026</small><div><h3>Stevens Institute of Technology</h3><p>Computer Engineering coursework. Dean’s List and Presidential Achievement Scholarship.</p></div></article>
-<article><small>Hardware & software</small><div><h3>At the bench</h3><p>Oscilloscope, multimeter, breadboarding, soldering and 3D printing. I use Python, C++, MATLAB, LTspice, KiCad, SolidWorks and Git.</p></div></article>
+<article><small>Hardware & software</small><div><h3>At the bench</h3><p>Oscilloscope, multimeter, breadboarding, soldering and 3D printing. I use Python, C++, MATLAB, CircuitVerse, LTspice, KiCad, SolidWorks and Git.</p></div></article>
 </section></main>
 <footer id="contact"><div class="wrap"><small>Contact / Clifton, NJ</small><h2>Get in touch</h2>
 <p>I’m looking for a Summer 2027 electrical engineering internship, especially in hardware testing, embedded systems or RF.</p>

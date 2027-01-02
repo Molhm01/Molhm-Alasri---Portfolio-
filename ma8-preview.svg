@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="gates" viewBox="0 0 530 260" role="img" aria-label="A and B each feed an XOR gate for the sum and an AND gate for the carry.">
+<style>.line{stroke:#587989;fill:#587989;stroke-width:3.5;stroke-linejoin:round}
+.line path{fill:none}
+.line.high{stroke:#79f1cc;fill:#79f1cc}
+.symbols{fill:#163345;stroke:#cae1eb;stroke-width:2.5}
+.labels,.pin{text-anchor:middle;font:600 18px monospace;fill:#ecfaff}
+.pin{font-size:25px}
+.pin rect{fill:#17374a;stroke:#66879a;stroke-width:2}
+.pin.high rect{fill:#79f1cc;stroke:#79f1cc}
+.pin.high text{fill:#071b25}
+</style><defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#24404c"/></pattern></defs>
+<rect width="530" height="260" fill="url(#dots)"/>
+<g class="line" data-signal="b"><path d="M64 193 H211 M157 193 V83 H221"/><circle cx="157" cy="193" r="4"/></g>
+<g class="line high" data-signal="a"><path d="M64 55 H221 M112 55 V165 H149 Q157 150 165 165 H211"/><circle cx="112" cy="55" r="4"/></g>
+<g class="line high" data-signal="sum"><path d="M305 69 H449"/></g>
+<g class="line" data-signal="carry"><path d="M305 179 H449"/></g>
+<g class="symbols"><path d="M204 31 Q239 69 204 107 Q276 107 305 69 Q276 31 204 31Z"/><path fill="none" d="M192 31 Q227 69 192 107"/>
+<path d="M211 141 H267 A38 38 0 0 1 267 217 H211Z"/></g>
+<g class="labels"><text x="254" y="75">XOR</text><text x="254" y="185">AND</text>
+<text x="40" y="20">A</text><text x="40" y="158">B</text>
+<text x="473" y="32">SUM</text><text x="473" y="142">CARRY</text></g>
+<g data-signal="a" class="pin high"><rect x="16" y="31" width="48" height="48" rx="8"/><text x="40" y="63" data-value="a">1</text></g>
+<g data-signal="b" class="pin"><rect x="16" y="169" width="48" height="48" rx="8"/><text x="40" y="201" data-value="b">0</text></g>
+<g data-signal="sum" class="pin high"><rect x="449" y="45" width="48" height="48" rx="8"/><text x="473" y="77" data-value="sum">1</text></g>
+<g data-signal="carry" class="pin"><rect x="449" y="155" width="48" height="48" rx="8"/><text x="473" y="187" data-value="carry">0</text></g>
+</svg>

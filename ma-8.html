@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MA-8 · 8-bit CPU | Molhm Alasri</title><meta name="description" content="Building the arithmetic logic for an 8-bit CPU in CircuitVerse. Test the one-bit half adder and see the wiring fix.">
+<link rel="canonical" href="https://molhm-alasri-portfolio.vercel.app/ma-8.html">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script><link rel="stylesheet" href="adder.css"><script defer src="adder.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Primary"><a class="brand" href="./" aria-label="Molhm Alasri home"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M1 24 8 8l6 13 5-11 6 14m-9 0 9-19 10 20" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Molhm Alasri</a>
+<div class="links"><a href="./#work">Projects</a><a href="./#experience">Experience</a><a href="#contact">Contact</a><a class="cv" href="Molhm_Alasri_Resume.pdf">Résumé ↗</a></div></nav></header>
+<main id="main"><section class="wrap study">
+<a class="back" href="./#work">← All projects</a>
+<small>02 / Digital logic &nbsp; · &nbsp; In progress</small>
+<h1>MA-8 · 8-bit CPU</h1>
+<p class="intro">I’m building an 8-bit processor in CircuitVerse. I started with a one-bit half adder and a simple debugging question. Why did 1 + 0 give me two zeros?</p>
+<section id="adder" aria-labelledby="demo-title">
+<div class="lab-top"><div><small>Interactive reference</small><h2 id="demo-title">One-bit half adder</h2></div>
+<div class="inputs"><button disabled data-bit="a" data-signal="a" class="high" aria-pressed="true" aria-label="Input A">A <span data-value="a">1</span></button>
+<button disabled data-bit="b" data-signal="b" aria-pressed="false" aria-label="Input B">B <span data-value="b">0</span></button></div></div>
+<p class="help">Toggle A or B to follow the signals. Bright lines carry a 1.</p>
+<div class="bench">
+<svg id="gates" viewBox="0 0 530 260" role="img" aria-label="A and B each feed an XOR gate for the sum and an AND gate for the carry.">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#24404c"/></pattern></defs>
+<rect width="530" height="260" fill="url(#dots)"/>
+<g class="line" data-signal="b"><path d="M64 193 H211 M157 193 V83 H221"/><circle cx="157" cy="193" r="4"/></g>
+<g class="line high" data-signal="a"><path d="M64 55 H221 M112 55 V165 H149 Q157 150 165 165 H211"/><circle cx="112" cy="55" r="4"/></g>
+<g class="line high" data-signal="sum"><path d="M305 69 H449"/></g>
+<g class="line" data-signal="carry"><path d="M305 179 H449"/></g>
+<g class="symbols"><path d="M204 31 Q239 69 204 107 Q276 107 305 69 Q276 31 204 31Z"/><path fill="none" d="M192 31 Q227 69 192 107"/>
+<path d="M211 141 H267 A38 38 0 0 1 267 217 H211Z"/></g>
+<g class="labels"><text x="254" y="75">XOR</text><text x="254" y="185">AND</text>
+<text x="40" y="20">A</text><text x="40" y="158">B</text>
+<text x="473" y="32">SUM</text><text x="473" y="142">CARRY</text></g>
+<g data-signal="a" class="pin high"><rect x="16" y="31" width="48" height="48" rx="8"/><text x="40" y="63" data-value="a">1</text></g>
+<g data-signal="b" class="pin"><rect x="16" y="169" width="48" height="48" rx="8"/><text x="40" y="201" data-value="b">0</text></g>
+<g data-signal="sum" class="pin high"><rect x="449" y="45" width="48" height="48" rx="8"/><text x="473" y="77" data-value="sum">1</text></g>
+<g data-signal="carry" class="pin"><rect x="449" y="155" width="48" height="48" rx="8"/><text x="473" y="187" data-value="carry">0</text></g>
+</svg>
+<table><caption>Truth table</caption><thead><tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr></thead>
+<tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr aria-current="true"><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+</div>
+<div class="reading"><output aria-live="polite">1 + 0 = 01₂</output><p class="explain">Only A is high. XOR sets the sum bit to 1.</p></div>
+<noscript>Enable JavaScript to toggle inputs. The table shows all four combinations.</noscript>
+</section>
+
+<p class="stack model-note">This browser model reproduces the half adder. The original CircuitVerse screenshots are below.</p>
+<div class="story"><h2>Why both outputs read zero</h2><p>With A set to 1 and B set to 0, the sum should be 1 and the carry should be 0. Instead, both indicators read 0. I followed the wires back from the outputs. Both came from the AND gate, and the XOR output was disconnected.</p></div>
+<figure class="evidence"><a href="uploads/ma8-before.webp"><img width="929" height="334" src="uploads/ma8-before.webp" alt="The XOR output is open and both indicators connect to AND. Inputs 1 and 0 give two zeros."></a>
+<figcaption>01 / Before · Both outputs read 0. <a href="uploads/ma8-before.webp">Open original ↗</a></figcaption></figure>
+<div class="story"><h2>Separate the sum from the carry</h2><p>I wired the top indicator to XOR and kept the bottom one on AND. With the same inputs, the top indicator changed to 1 and the bottom stayed at 0.</p></div>
+<figure class="evidence"><a href="uploads/ma8-half-adder.webp"><img width="820" height="354" src="uploads/ma8-half-adder.webp" alt="Corrected half adder with both inputs feeding both gates. XOR shows sum 1 and AND shows carry 0."></a>
+<figcaption>02 / After · Same inputs, separate outputs. <a href="uploads/ma8-half-adder.webp">Open original ↗</a></figcaption></figure>
+<div class="story"><h2>Why two outputs?</h2><p>Try setting both inputs to 1. In binary, 1 + 1 is 10. The sum bit is 0 and the carry bit is 1. The carry belongs in the next column, so the two-bit result reads carry first, then sum.</p>
+<h2>Next step</h2><p>A half adder has no input for a carry from a previous column. My next step is to add that third input, test all eight combinations of a full adder, then connect stages to add two 8-bit numbers.</p></div>
+<a class="next" href="plant-watering.html">Next project &nbsp; / &nbsp; Automated plant watering →</a></section></main>
+<footer id="contact"><div class="wrap"><small>Contact / Clifton, NJ</small><h2>Get in touch</h2>
+<p>I’m looking for a Summer 2027 electrical engineering internship, especially in hardware testing, embedded systems or RF.</p>
+<div class="links"><a href="mailto:molhmalasri7@gmail.com">molhmalasri7@gmail.com</a><a href="https://github.com/Molhm01">GitHub ↗</a><a href="https://www.linkedin.com/in/molhm-alasri/">LinkedIn ↗</a><a href="Molhm_Alasri_Resume.pdf">Résumé (PDF) ↗</a></div></div></footer>
+</body></html>

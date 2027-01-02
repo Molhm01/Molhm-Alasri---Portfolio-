@@ -6,6 +6,27 @@
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
 <script defer src="site.js"></script><link rel="stylesheet" href="ma8/panel.css"><style>
 .ma8{padding-block:26px 62px}.ma8 .lead,.ma8 .jump,.ma8 .refs{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:14px}.ma8 .back{margin-bottom:25px;font-size:14px}.ma8 h1{font-size:clamp(38px,5vw,62px);margin:5px 0 0}.ma8 .jump,.ma8 .refs{justify-content:start;color:var(--mint);font:600 14px system-ui;gap:14px 24px;padding:8px 0}.ma8 .guide,.ma8 .hint{max-width:99ch;margin:18px 0 22px}.ma8 .hint{font-size:14px;color:var(--soft)}.ma8 b{font:inherit;font-weight:700;letter-spacing:0}.ma8 .report{max-width:830px;margin:auto}.report section{margin-top:52px;padding-top:27px;border-top:1px solid var(--edge)}.report h2{font-size:clamp(27px,3vw,36px);margin:12px 0}.report p{font-size:17px;max-width:76ch;margin:14px 0}.report figure{margin:22px 0}.report img{background:white;padding:8px;width:100%}.report pre{background:#0d212c;padding:20px;font:13px/1.85 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mint)}#isa{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:25px 0}#isa div{border-bottom:1px solid var(--edge);display:flex;gap:15px;padding:9px 0;font-size:15px}#isa code{color:var(--mint);width:103px;flex:none} @media(max-width:800px){#isa{grid-template-columns:1fr}.ma8{width:93%}.report{width:95%}}
+
+#captures{margin:28px auto 52px;scroll-margin-top:85px;border-block:1px solid #304854;padding:18px 0 22px;color:#f3f8fa;text-align:left}
+#captures .row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+#captures .strip{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}
+#captures button{background:transparent;color:#c3d3dd;border:1px solid #3c5663;font:500 14px system-ui;padding:9px 13px;border-radius:5px;cursor:pointer;min-height:38px}
+#captures button:hover{border-color:#79f1cc;color:#79f1cc}
+#captures button[aria-pressed=true]{background:#79f1cc;color:#08151f;border-color:#79f1cc}
+#captures article{border:0;padding:0;margin:0}#captures article[hidden]{display:none}
+#captures article:not([hidden]){display:grid;grid-template-columns:minmax(0,2.2fr) minmax(265px,1fr);gap:clamp(20px,3.3vw,56px);align-items:center}
+#captures img{display:block;width:100%;height:auto;border-radius:4px}
+#captures .detail{min-width:0}
+#captures .kicker,#captures .readout{font:500 13px/1.6 ui-monospace,Consolas,monospace;color:#79f1cc}
+#captures .readout{padding:13px 0;border-block:1px solid #34515e;margin:18px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#captures h2{color:#fff;letter-spacing:-.035em;font:600 clamp(26px,2.55vw,37px)/1.16 system-ui;margin:10px 0 18px}
+#captures p{font:400 16px/1.58 system-ui;color:#c1d1db;margin:13px 0}
+#captures a,#captures summary{color:#79f1cc;font:550 14px/1.6 system-ui;cursor:pointer}
+#captures a:hover,#captures summary:hover{text-decoration:underline}
+#captures .foot{margin-top:17px;justify-content:space-between}
+#captures details{margin-top:16px}#captures details p{font-size:14px;max-width:84ch}
+@media(max-width:870px){#captures article:not([hidden]){grid-template-columns:1fr}#captures .strip{gap:5px}#captures button{font-size:13px;padding:6px 9px}#captures .readout{white-space:normal}}
+@media print{#captures article[hidden],#captures article{display:block!important;break-after:page}#captures .strip,#captures .foot,#captures details{display:none}}
 </style><script defer src="ma8/circuit.js"></script><script defer src="ma8/machine.js"></script><script defer src="ma8/examples.js"></script><script defer src="ma8/panel.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Primary"><a class="brand" href="./" aria-label="Molhm Alasri home"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M1 24 8 8l6 13 5-11 6 14m-9 0 9-19 10 20" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Molhm Alasri</a>
@@ -13,8 +34,57 @@
 <main id="main" class="wrap ma8">
 <div class="lead"><div><a class="back" href="./#work">← All projects</a>
 <small>02 / Computer architecture</small><h1>MA-8 · 8-bit CPU</h1></div>
-<div class="jump"><a href="https://github.com/Molhm01/Molhm-Alasri---Portfolio-/tree/main/ma8">Source code ↗</a> <a href="MA8.zip" download>Download project ↓</a></div></div>
-<p class="guide">Press <b>Run</b> to add 5 and 3. Check address 11 in RAM for the result, then try Fibonacci or edit the assembly. <b>Step</b> finishes one instruction. <b>Clock +1</b> advances one rising edge.</p><section id="console" aria-label="MA-8 debugger">
+<div class="jump"><a href="#console">Run the CPU ↓</a> <a href="https://github.com/Molhm01/Molhm-Alasri---Portfolio-/tree/main/ma8">Source code ↗</a> <a href="MA8.zip" download>Download project ↓</a></div></div>
+<section id="captures" aria-label="MA-8 circuit gallery">
+<div class="strip" role="group" aria-label="Select a screenshot"><button type="button" aria-pressed="true" aria-controls="view0">Result</button><button type="button" aria-pressed="false" aria-controls="view1">Fetch</button><button type="button" aria-pressed="false" aria-controls="view2">ROM</button><button type="button" aria-pressed="false" aria-controls="view3">RAM</button><button type="button" aria-pressed="false" aria-controls="view4">Datapath</button><button type="button" aria-pressed="false" aria-controls="view5">ALU</button><button type="button" aria-pressed="false" aria-controls="view6">Carry</button><button type="button" aria-pressed="false" aria-controls="view7">Gates</button><button type="button" aria-pressed="false" aria-controls="view8">Fibonacci</button></div>
+<div aria-live="polite"><article id="view0" >
+<a href="ma8/screenshots/MA8_03_Halt.jpg" target="_blank" rel="noopener"><img width="1363" height="936" src="ma8/screenshots/MA8_03_Halt.jpg" alt="DigitalJS · An 8-bit processor · 5 + 3 = 8"></a>
+<div class="detail"><div class="kicker">DIGITALJS &nbsp; / &nbsp; 01 of 09</div><h2>An 8-bit processor</h2>
+<p>Seven instructions move a value through memory, add a second operand and send the sum to the output port. The accumulator and LED both read 08.</p><div class="readout">PC   07     IR   F00     LED   08</div><p>The green HALT indicator marks the end of the program. The testbench counted 21 rising edges after reset.</p><a target="_blank" rel="noopener" href="ma8/screenshots/MA8_03_Halt.jpg">Open original · 1363 × 936 ↗</a></div></article><article id="view1" hidden>
+<a href="ma8/screenshots/MA8_01_System.jpg" target="_blank" rel="noopener"><img width="1363" height="936" src="ma8/screenshots/MA8_01_System.jpg" alt="DigitalJS · The first instruction · 0x103"></a>
+<div class="detail"><div class="kicker">DIGITALJS &nbsp; / &nbsp; 02 of 09</div><h2>The first instruction</h2>
+<p>The first ROM word tells the processor to load 3. The upper four bits select the operation. The lower eight bits hold the operand.</p><div class="readout">LDI 3     /     opcode 1, data 03</div><p>The program counter has advanced to 01. The instruction register already holds 103, but the accumulator still reads 00.</p><a target="_blank" rel="noopener" href="ma8/screenshots/MA8_01_System.jpg">Open original · 1363 × 936 ↗</a></div></article><article id="view2" hidden>
+<a href="ma8/screenshots/MA8_02_ROM.jpg" target="_blank" rel="noopener"><img width="1363" height="936" src="ma8/screenshots/MA8_02_ROM.jpg" alt="DigitalJS · Seven words in ROM · 256 × 12 bits"></a>
+<div class="detail"><div class="kicker">DIGITALJS &nbsp; / &nbsp; 03 of 09</div><h2>Seven words in ROM</h2>
+<p>DigitalJS shows the Verilog source and the circuit synthesized from it. Six explicit cases hold the program. The default word F00 halts the processor at address 06.</p><div class="readout">103  310  105  410  311  E00  F00</div><p>Follow the instruction wire from the selector at the bottom to the CPU. The values beside the code show the final state.</p><a target="_blank" rel="noopener" href="ma8/screenshots/MA8_02_ROM.jpg">Open original · 1363 × 936 ↗</a></div></article><article id="view3" hidden>
+<a href="ma8/screenshots/MA8_04_RAM.jpg" target="_blank" rel="noopener"><img width="1363" height="936" src="ma8/screenshots/MA8_04_RAM.jpg" alt="DigitalJS · Two writes to RAM · 256 bytes"></a>
+<div class="detail"><div class="kicker">DIGITALJS &nbsp; / &nbsp; 04 of 09</div><h2>Two writes to RAM</h2>
+<p>The first STORE saves 3 at address 0x10. ADD reads it back and adds it to 5. The next STORE writes 8 to address 0x11.</p><div class="readout">RAM[10] = 03     RAM[11] = 08</div><p>Read the first two cells of row 10. DigitalJS marks unwritten bytes with xx because the browser wrapper leaves RAM uninitialized.</p><a target="_blank" rel="noopener" href="ma8/screenshots/MA8_04_RAM.jpg">Open original · 1363 × 936 ↗</a></div></article><article id="view4" hidden>
+<a href="ma8/screenshots/MA8_05_Datapath.jpg" target="_blank" rel="noopener"><img width="1363" height="936" src="ma8/screenshots/MA8_05_Datapath.jpg" alt="DigitalJS · When the sum is ready · Edge 11 → 12"></a>
+<div class="detail"><div class="kicker">DIGITALJS &nbsp; / &nbsp; 05 of 09</div><h2>When the sum is ready</h2>
+<p>The multiplexers select the two inputs to the arithmetic logic unit. During ADD, the accumulator supplies 5 and RAM supplies 3.</p><div class="readout">FETCH    →    DECODE    →    EXEC</div><p>In the trace at edge 11 the bus already holds 08 while A still holds 05. Edge 12 latches 08 into A. The screenshot shows the wiring after HALT.</p><a target="_blank" rel="noopener" href="ma8/screenshots/MA8_05_Datapath.jpg">Open original · 1363 × 936 ↗</a></div></article><article id="view5" hidden>
+<a href="ma8/screenshots/MA8_06_ALU.jpg" target="_blank" rel="noopener"><img width="1363" height="936" src="ma8/screenshots/MA8_06_ALU.jpg" alt="DigitalJS · An eight-bit ALU · Five operations"></a>
+<div class="detail"><div class="kicker">DIGITALJS &nbsp; / &nbsp; 06 of 09</div><h2>An eight-bit ALU</h2>
+<p>Two four-bit adders share a carry wire. Subtraction inverts the second operand and sets the first carry input to one.</p><div class="readout">ADD     SUB     AND     OR     XOR</div><p>A selector chooses the arithmetic result or a bitwise AND, OR or XOR. The three status outputs indicate carry, zero and negative.</p><a target="_blank" rel="noopener" href="ma8/screenshots/MA8_06_ALU.jpg">Open original · 1363 × 936 ↗</a></div></article><article id="view6" hidden>
+<a href="ma8/screenshots/MA8_07_Carry.jpg" target="_blank" rel="noopener"><img width="1363" height="936" src="ma8/screenshots/MA8_07_Carry.jpg" alt="DigitalJS · Four connected bits · Bit 0 → bit 3"></a>
+<div class="detail"><div class="kicker">DIGITALJS &nbsp; / &nbsp; 07 of 09</div><h2>Four connected bits</h2>
+<p>Each full adder receives one bit of each operand and a carry from the previous stage. The sum wires join to form the lower four result bits.</p><div class="readout">low.cout    →    high.cin</div><p>The last carry feeds the upper four-bit block. These wires show the settled state after the program stopped.</p><a target="_blank" rel="noopener" href="ma8/screenshots/MA8_07_Carry.jpg">Open original · 1363 × 936 ↗</a></div></article><article id="view7" hidden>
+<a href="ma8/screenshots/MA8_08_Gates.jpg" target="_blank" rel="noopener"><img width="1363" height="936" src="ma8/screenshots/MA8_08_Gates.jpg" alt="DigitalJS · Inside a full adder · Two half adders"></a>
+<div class="detail"><div class="kicker">DIGITALJS &nbsp; / &nbsp; 08 of 09</div><h2>Inside a full adder</h2>
+<p>The first half adder forms a partial sum with XOR and a carry with AND. The second half adder combines that sum with the incoming carry.</p><div class="readout">a 1    b 0    cin 0    s 1    cout 0</div><p>The OR gate combines both carry outputs. For the displayed inputs 1, 0 and 0, the sum is 1 and the carry is 0.</p><a target="_blank" rel="noopener" href="ma8/screenshots/MA8_08_Gates.jpg">Open original · 1363 × 936 ↗</a></div></article><article id="view8" hidden>
+<a href="ma8/screenshots/MA8_09_Fibonacci.jpg" target="_blank" rel="noopener"><img width="1363" height="936" src="ma8/screenshots/MA8_09_Fibonacci.jpg" alt="DigitalJS · A Fibonacci loop · 12 outputs"></a>
+<div class="detail"><div class="kicker">DIGITALJS &nbsp; / &nbsp; 09 of 09</div><h2>A Fibonacci loop</h2>
+<p>A second program sends each term to the LED port before advancing the pair in RAM. It decrements X and exits when the zero flag is set.</p><div class="readout">0  1  1  2  3  5  8  13  21  34  55  89</div><p>The last output is 0x59, or 89. Memory has advanced to 0x90 and 0xE9, or 144 and 233. X reads 00. The testbench counted 411 edges.</p><a target="_blank" rel="noopener" href="ma8/screenshots/MA8_09_Fibonacci.jpg">Open original · 1363 × 936 ↗</a></div></article></div>
+<div class="row foot"><div class="row"><button type="button" data-step="-1">← Previous</button><button type="button" data-step="1">Next →</button></div>
+<div class="row"><a href="ma8/MA8_CPU_Lab.pdf">View lab PDF ↗</a><a href="#console">Run the CPU ↓</a><a href="ma8/evidence/results.txt">Test results ↗</a></div></div>
+<details><summary>Reproduce these screenshots</summary><p>Load one source file in <a href="https://digitaljs.tilk.eu/" target="_blank" rel="noopener">DigitalJS Online</a>. Select WebAssembly, turn on zero propagation delay and run until HALT. Use the magnifier to inspect the CPU, ALU and adders. DigitalJS continues counting ticks after HALT. The lab measures rising clock edges from reset release through HALT.</p>
+<div class="row"><a download href="ma8/browser/MA8_addition.v">Addition source ↓</a><a download href="ma8/browser/MA8_fibonacci.v">Fibonacci source ↓</a><a download href="ma8/browser/MA8_hello.v">HELLO source ↓</a><a href="ma8/screenshots/SHA256SUMS.txt">Image checksums ↗</a></div></details></section>
+<script>
+(()=>{
+ const root=document.querySelector('#captures'), btn=[...root.querySelectorAll('.strip button')], views=root.querySelectorAll('article');
+ let pos=0;
+ function select(n){
+  pos=(n+btn.length)%btn.length;
+  btn.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===pos));views[i].hidden=i!==pos;});
+ }
+ btn.forEach((b,i)=>b.onclick=()=>select(i));
+ root.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>select(pos+Number(b.dataset.step)));
+ root.addEventListener('keydown',e=>{
+  if(!['ArrowRight','ArrowLeft'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+  e.preventDefault();select(pos+(e.key==='ArrowRight'?1:-1));btn[pos].focus({preventScroll:true});
+ });
+})();
+</script><p class="guide">Press <b>Run</b> to add 5 and 3. Check address 11 in RAM for the result, then try Fibonacci or edit the assembly. <b>Step</b> finishes one instruction. <b>Clock +1</b> advances one rising edge.</p><section id="console" aria-label="MA-8 debugger">
 <div class="bar">
 <select id="sample" aria-label="Example program"></select>
 <div class="tools"><button id="run">Run</button><button id="step" title="Finish the current instruction">Step</button><button id="tick" title="Advance one rising edge">Clock +1</button><button id="reset" title="Reset CPU, keep RAM">Reset</button></div>
@@ -49,13 +119,13 @@
 <p class="hint">Addresses and registers use hexadecimal. The timing diagram shows fetch (F), decode (D), execute (E) and halt (H). Each column records the state after a rising edge. Edge 0 is the reset state.</p>
 <div class="report">
 <section><small>01 / Execution</small><h2>Where the 8 comes from</h2>
-<p>On edge 6 the CPU writes 3 to RAM at address 0x10. It then loads 5 into the accumulator. On edge 12 the adder combines those two values. The last three instructions store 8 at 0x11, copy it to the output port and halt.</p>
+<p>On edge 6 the CPU writes 3 to RAM at address 0x10. It then loads 5 into the accumulator. On edge 12 the accumulator stores the sum. The last three instructions store 8 at 0x11, copy it to the output port and halt.</p>
 <p>The browser evaluates a circuit synthesized by Yosys. Its 428 combinational cells drive 65 flip-flops. A separate 256-word program ROM and 256-byte data RAM connect to the core. Each 12-bit instruction holds a four-bit opcode and an eight-bit operand.</p>
 <div class="refs"><a href="ma8/evidence/addition.vcd" download>Verilator waveform ↓</a><a href="ma8/evidence/addition.csv" download>Signal trace ↓</a><a href="ma8/evidence/cpu.svg">Core schematic ↗</a></div></section>
 <section><small>02 / Hardware</small><h2>From one bit to eight</h2>
 <p>I started in CircuitVerse with a half adder. Both indicators originally read the AND output. Connecting the sum indicator to XOR fixed the 1 + 0 case. The full processor extends that exercise with an AI-assisted Verilog implementation and test suite.</p>
 <p>Two half adders and an OR gate form each full adder. Eight stages pass the carry from bit 0 through bit 7. Subtraction inverts the second operand and starts the carry at 1.</p>
-<figure><a href="ma8/evidence/full.svg"><img src="ma8/evidence/full.svg" alt="Yosys schematic showing two half adders and the OR gate in the full adder"></a><figcaption>Full adder · Yosys and Graphviz output from rtl/ma8.v</figcaption></figure>
+<div class="refs"><a href="ma8/evidence/full.svg">Full adder schematic ↗</a></div>
 <div class="refs"><a href="ma8/evidence/nibble.svg">4-bit chain ↗</a><a href="ma8/evidence/alu.svg">8-bit ALU ↗</a><a href="ma8/evidence/system.svg">CPU and memory ↗</a></div></section>
 <section><small>03 / Verification</small><h2>Checking every clock edge</h2>
 <p>A separate instruction model checks registers, memory, flags and output after each instruction. Verilator simulates the RTL so the browser circuit can also be checked between instructions. The ALU test covers all 65,536 operand pairs for each of five operations.</p>

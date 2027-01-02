@@ -13,7 +13,7 @@ Electrical engineering at NJIT, expected May 2029. Seeking Summer 2027 internshi
 
 The five HTML pages are plain text with shared styles in `site.css` and optional enhancements in `site.js`. No build or secrets are needed. Preview with `python3 -m http.server 8000` and open http://localhost:8000.
 
-Keep the public project URLs and section IDs stable. Update the relevant project page and its summary on `index.html` together. Verify all measurements against actual work. MA-8 screenshots come from the running browser debugger.
+Keep the public project URLs and section IDs stable. Update the relevant project page and its summary on `index.html` together. Verify all measurements against actual work. MA-8 uses original DigitalJS browser captures. See ma8/screenshots/SHA256SUMS.txt for checksums and ma8/browser for the simulation inputs.
 
 When replacing the public résumé, use the phone-free version and update both `Molhm_Alasri_Resume.pdf` and the legacy download at `uploads/media-1786347797242-lyk7.pdf`. Keep private application materials out of this repository.
 

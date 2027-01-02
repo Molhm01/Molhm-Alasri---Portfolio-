@@ -1,5 +1,7 @@
 # MA-8 • An 8-bit computer
 
+Start with [the offline gallery](Portfolio.html) or [the 10-page lab report](MA8_CPU_Lab.pdf).
+
 [Open the debugger](https://molhm-alasri-portfolio.vercel.app/ma-8.html#console) or extract the archive and open **index.html** in a browser. The simulator works offline. The source, schematics and test evidence live beside it.
 
 ## Try the first program
@@ -10,7 +12,15 @@
 4. Click **Run**. The CPU halts after 21 rising edges. Select **RAM**. Row 10, column +1 contains 08. The output LEDs read 00001000. **Reset** leaves RAM intact. **Assemble & load** starts with empty RAM.
 5. Choose **Fibonacci** and run. Check for 0 1 1 2 3 5 8 13 21 34 55 89. Change LDX 12 to LDX 8, assemble and rerun. The last output should be 13.
 
-![Debugger after running the 7-word addition program](evidence/addition.png)
+![MA-8 halted with 08 on the LED port in DigitalJS](screenshots/MA8_03_Halt.jpg)
+
+## Reproduce the DigitalJS captures
+
+Open [DigitalJS Online](https://digitaljs.tilk.eu/). Load just one Verilog file from [browser](browser/). Use WebAssembly mode with zero propagation delay. If the lint service is unavailable, disable lint. Run the clock until halted goes high and pause. Use the magnifier on ram or cpu to follow the screenshots. For a new program start a fresh simulation. The wrappers use the same CPU as the debugger and a ROM built from the assembly examples. Regenerate them with `python3 browser/build.py`.
+
+The DigitalJS wrapper leaves unwritten RAM unknown (xx). The local debugger starts with zeroed memory. All demonstration programs initialize the bytes they read. DigitalJS ticks can include time after HALT. Use [the edge trace](evidence/addition.csv) for cycle counts. Waveform files in evidence/ come from Verilator. The nine JPEGs are unedited browser screenshots. Check them with `cd screenshots && sha256sum -c SHA256SUMS.txt`.
+
+The project extends a half-adder exercise with AI-assisted RTL and tests. All results are simulations.
 
 ## How it works
 

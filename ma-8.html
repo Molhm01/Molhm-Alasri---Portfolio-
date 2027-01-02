@@ -1,59 +1,79 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MA-8 · 8-bit CPU | Molhm Alasri</title><meta name="description" content="Building the arithmetic logic for an 8-bit CPU in CircuitVerse. Test the one-bit half adder and see the wiring fix.">
+<title>MA-8 · 8-bit CPU | Molhm Alasri</title><meta name="description" content="Run an 8-bit processor synthesized from Verilog. Assemble a program, step through its instructions and inspect the signals.">
 <link rel="canonical" href="https://molhm-alasri-portfolio.vercel.app/ma-8.html">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
-<script defer src="site.js"></script><link rel="stylesheet" href="adder.css"><script defer src="adder.js"></script></head>
+<script defer src="site.js"></script><link rel="stylesheet" href="ma8/panel.css"><style>
+.ma8{padding-block:26px 62px}.ma8 .lead,.ma8 .jump,.ma8 .refs{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:14px}.ma8 .back{margin-bottom:25px;font-size:14px}.ma8 h1{font-size:clamp(38px,5vw,62px);margin:5px 0 0}.ma8 .jump,.ma8 .refs{justify-content:start;color:var(--mint);font:600 14px system-ui;gap:14px 24px;padding:8px 0}.ma8 .guide,.ma8 .hint{max-width:99ch;margin:18px 0 22px}.ma8 .hint{font-size:14px;color:var(--soft)}.ma8 b{font:inherit;font-weight:700;letter-spacing:0}.ma8 .report{max-width:830px;margin:auto}.report section{margin-top:52px;padding-top:27px;border-top:1px solid var(--edge)}.report h2{font-size:clamp(27px,3vw,36px);margin:12px 0}.report p{font-size:17px;max-width:76ch;margin:14px 0}.report figure{margin:22px 0}.report img{background:white;padding:8px;width:100%}.report pre{background:#0d212c;padding:20px;font:13px/1.85 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mint)}#isa{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:25px 0}#isa div{border-bottom:1px solid var(--edge);display:flex;gap:15px;padding:9px 0;font-size:15px}#isa code{color:var(--mint);width:103px;flex:none} @media(max-width:800px){#isa{grid-template-columns:1fr}.ma8{width:93%}.report{width:95%}}
+</style><script defer src="ma8/circuit.js"></script><script defer src="ma8/machine.js"></script><script defer src="ma8/examples.js"></script><script defer src="ma8/panel.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Primary"><a class="brand" href="./" aria-label="Molhm Alasri home"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M1 24 8 8l6 13 5-11 6 14m-9 0 9-19 10 20" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Molhm Alasri</a>
 <div class="links"><a href="./#work">Projects</a><a href="./#experience">Experience</a><a href="#contact">Contact</a><a class="cv" href="Molhm_Alasri_Resume.pdf">Résumé ↗</a></div></nav></header>
-<main id="main"><section class="wrap study">
-<a class="back" href="./#work">← All projects</a>
-<small>02 / Digital logic &nbsp; · &nbsp; In progress</small>
-<h1>MA-8 · 8-bit CPU</h1>
-<p class="intro">I’m building an 8-bit processor in CircuitVerse. I started with a one-bit half adder and a simple debugging question. Why did 1 + 0 give me two zeros?</p>
-<section id="adder" aria-labelledby="demo-title">
-<div class="lab-top"><div><small>Interactive reference</small><h2 id="demo-title">One-bit half adder</h2></div>
-<div class="inputs"><button disabled data-bit="a" data-signal="a" class="high" aria-pressed="true" aria-label="Input A">A <span data-value="a">1</span></button>
-<button disabled data-bit="b" data-signal="b" aria-pressed="false" aria-label="Input B">B <span data-value="b">0</span></button></div></div>
-<p class="help">Toggle A or B to follow the signals. Bright lines carry a 1.</p>
-<div class="bench">
-<svg id="gates" viewBox="0 0 530 260" role="img" aria-label="A and B each feed an XOR gate for the sum and an AND gate for the carry.">
-<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#24404c"/></pattern></defs>
-<rect width="530" height="260" fill="url(#dots)"/>
-<g class="line" data-signal="b"><path d="M64 193 H211 M157 193 V83 H221"/><circle cx="157" cy="193" r="4"/></g>
-<g class="line high" data-signal="a"><path d="M64 55 H221 M112 55 V165 H149 Q157 150 165 165 H211"/><circle cx="112" cy="55" r="4"/></g>
-<g class="line high" data-signal="sum"><path d="M305 69 H449"/></g>
-<g class="line" data-signal="carry"><path d="M305 179 H449"/></g>
-<g class="symbols"><path d="M204 31 Q239 69 204 107 Q276 107 305 69 Q276 31 204 31Z"/><path fill="none" d="M192 31 Q227 69 192 107"/>
-<path d="M211 141 H267 A38 38 0 0 1 267 217 H211Z"/></g>
-<g class="labels"><text x="254" y="75">XOR</text><text x="254" y="185">AND</text>
-<text x="40" y="20">A</text><text x="40" y="158">B</text>
-<text x="473" y="32">SUM</text><text x="473" y="142">CARRY</text></g>
-<g data-signal="a" class="pin high"><rect x="16" y="31" width="48" height="48" rx="8"/><text x="40" y="63" data-value="a">1</text></g>
-<g data-signal="b" class="pin"><rect x="16" y="169" width="48" height="48" rx="8"/><text x="40" y="201" data-value="b">0</text></g>
-<g data-signal="sum" class="pin high"><rect x="449" y="45" width="48" height="48" rx="8"/><text x="473" y="77" data-value="sum">1</text></g>
-<g data-signal="carry" class="pin"><rect x="449" y="155" width="48" height="48" rx="8"/><text x="473" y="187" data-value="carry">0</text></g>
-</svg>
-<table><caption>Truth table</caption><thead><tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr></thead>
-<tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr aria-current="true"><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+<main id="main" class="wrap ma8">
+<div class="lead"><div><a class="back" href="./#work">← All projects</a>
+<small>02 / Computer architecture</small><h1>MA-8 · 8-bit CPU</h1></div>
+<div class="jump"><a href="https://github.com/Molhm01/Molhm-Alasri---Portfolio-/tree/main/ma8">Source code ↗</a> <a href="MA8.zip" download>Download project ↓</a></div></div>
+<p class="guide">Press <b>Run</b> to add 5 and 3. Check address 11 in RAM for the result, then try Fibonacci or edit the assembly. <b>Step</b> finishes one instruction. <b>Clock +1</b> advances one rising edge.</p><section id="console" aria-label="MA-8 debugger">
+<div class="bar">
+<select id="sample" aria-label="Example program"></select>
+<div class="tools"><button id="run">Run</button><button id="step" title="Finish the current instruction">Step</button><button id="tick" title="Advance one rising edge">Clock +1</button><button id="reset" title="Reset CPU, keep RAM">Reset</button></div>
+<div class="state" aria-live="polite"><span id="mode"></span><span id="count"></span></div>
 </div>
-<div class="reading"><output aria-live="polite">1 + 0 = 01₂</output><p class="explain">Only A is high. XOR sets the sum bit to 1.</p></div>
-<noscript>Enable JavaScript to toggle inputs. The table shows all four combinations.</noscript>
+<div class="sections">
+<section class="code">
+<div class="tabline"><button class="active" id="romBtn">Program ROM</button><button id="editBtn">Edit assembly</button></div>
+<div id="listing"><table><thead><tr><th>PC</th><th>Word</th><th>Instruction</th></tr></thead><tbody id="rom"></tbody></table></div>
+<div id="editing" hidden><textarea id="source" spellcheck="false" aria-label="MA-8 assembly source" autocapitalize="off"></textarea>
+<div class="editfoot"><button id="assemble">Assemble &amp; load</button><button id="save">Save .asm</button></div></div>
 </section>
-
-<p class="stack model-note">This browser model reproduces the half adder. The original CircuitVerse screenshots are below.</p>
-<div class="story"><h2>Why both outputs read zero</h2><p>With A set to 1 and B set to 0, the sum should be 1 and the carry should be 0. Instead, both indicators read 0. I followed the wires back from the outputs. Both came from the AND gate, and the XOR output was disconnected.</p></div>
-<figure class="evidence"><a href="uploads/ma8-before.webp"><img width="929" height="334" src="uploads/ma8-before.webp" alt="The XOR output is open and both indicators connect to AND. Inputs 1 and 0 give two zeros."></a>
-<figcaption>01 / Before · Both outputs read 0. <a href="uploads/ma8-before.webp">Open original ↗</a></figcaption></figure>
-<div class="story"><h2>Separate the sum from the carry</h2><p>I wired the top indicator to XOR and kept the bottom one on AND. With the same inputs, the top indicator changed to 1 and the bottom stayed at 0.</p></div>
-<figure class="evidence"><a href="uploads/ma8-half-adder.webp"><img width="820" height="354" src="uploads/ma8-half-adder.webp" alt="Corrected half adder with both inputs feeding both gates. XOR shows sum 1 and AND shows carry 0."></a>
-<figcaption>02 / After · Same inputs, separate outputs. <a href="uploads/ma8-half-adder.webp">Open original ↗</a></figcaption></figure>
-<div class="story"><h2>Why two outputs?</h2><p>Try setting both inputs to 1. In binary, 1 + 1 is 10. The sum bit is 0 and the carry bit is 1. The carry belongs in the next column, so the two-bit result reads carry first, then sum.</p>
-<h2>Next step</h2><p>A half adder has no input for a carry from a previous column. My next step is to add that third input, test all eight combinations of a full adder, then connect stages to add two 8-bit numbers.</p></div>
-<a class="next" href="plant-watering.html">Next project &nbsp; / &nbsp; Automated plant watering →</a></section></main>
-<footer id="contact"><div class="wrap"><small>Contact / Clifton, NJ</small><h2>Get in touch</h2>
+<section class="regs">
+<div class="tabline">Register file <span>HEX</span></div>
+<div id="registers"></div>
+<div id="flags"></div>
+<div class="tabline">Output port <span id="dec"></span></div>
+<div id="lamps"></div>
+<div id="out" aria-label="Output stream"></div>
+</section>
+<section class="data">
+<div class="tabline"><button id="logBtn" class="active">Trace</button><button id="ramBtn">RAM</button><button id="signalBtn">Signals</button></div>
+<div id="log"></div>
+<div id="memory" hidden></div>
+<div id="signals" hidden></div>
+</section>
+</div>
+<div class="status"><span id="note" role="status"></span><button id="export">Trace ↓</button></div>
+<div id="scope"><div class="tabline">Timing diagram <span id="range"></span></div><div id="plot"></div></div>
+<noscript>Enable JavaScript to step through the circuit.</noscript>
+</section>
+<p class="hint">Addresses and registers use hexadecimal. The timing diagram shows fetch (F), decode (D), execute (E) and halt (H). Each column records the state after a rising edge. Edge 0 is the reset state.</p>
+<div class="report">
+<section><small>01 / Execution</small><h2>Where the 8 comes from</h2>
+<p>On edge 6 the CPU writes 3 to RAM at address 0x10. It then loads 5 into the accumulator. On edge 12 the adder combines those two values. The last three instructions store 8 at 0x11, copy it to the output port and halt.</p>
+<p>The browser evaluates a circuit synthesized by Yosys. Its 428 combinational cells drive 65 flip-flops. A separate 256-word program ROM and 256-byte data RAM connect to the core. Each 12-bit instruction holds a four-bit opcode and an eight-bit operand.</p>
+<div class="refs"><a href="ma8/evidence/addition.vcd" download>Verilator waveform ↓</a><a href="ma8/evidence/addition.csv" download>Signal trace ↓</a><a href="ma8/evidence/cpu.svg">Core schematic ↗</a></div></section>
+<section><small>02 / Hardware</small><h2>From one bit to eight</h2>
+<p>I started in CircuitVerse with a half adder. Both indicators originally read the AND output. Connecting the sum indicator to XOR fixed the 1 + 0 case. The full processor extends that exercise with an AI-assisted Verilog implementation and test suite.</p>
+<p>Two half adders and an OR gate form each full adder. Eight stages pass the carry from bit 0 through bit 7. Subtraction inverts the second operand and starts the carry at 1.</p>
+<figure><a href="ma8/evidence/full.svg"><img src="ma8/evidence/full.svg" alt="Yosys schematic showing two half adders and the OR gate in the full adder"></a><figcaption>Full adder · Yosys and Graphviz output from rtl/ma8.v</figcaption></figure>
+<div class="refs"><a href="ma8/evidence/nibble.svg">4-bit chain ↗</a><a href="ma8/evidence/alu.svg">8-bit ALU ↗</a><a href="ma8/evidence/system.svg">CPU and memory ↗</a></div></section>
+<section><small>03 / Verification</small><h2>Checking every clock edge</h2>
+<p>A separate instruction model checks registers, memory, flags and output after each instruction. Verilator simulates the RTL so the browser circuit can also be checked between instructions. The ALU test covers all 65,536 operand pairs for each of five operations.</p>
+<pre>PASS half adder 4/4, full adder 8/8, ALU 327680/327680 (result and C/Z/N)
+PASS reset suppresses pending store
+PASS addition 21 clocks, OUT = 8
+PASS fibonacci 411 clocks, OUT = 0 1 1 2 3 5 8 13 21 34 55 89
+PASS borrow 30 clocks, OUT = 255 0
+PASS logic 24 clocks, OUT = 12 204 51
+PASS hello 30 clocks, OUT = 72 69 76 76 79
+PASS multiply 87 clocks, OUT = 42
+PASS 41 programs, 6883 instructions, 16/16 opcodes vs independent ISA model
+PASS 20813 clock samples matched Verilator across 18 signals each</pre>
+<div class="refs"><a href="ma8/evidence/results.txt">Test log ↗</a><a href="https://github.com/Molhm01/Molhm-Alasri---Portfolio-/tree/main/ma8/tests">Test source ↗</a></div></section>
+<section><small>04 / Programming</small><h2>Instruction set</h2>
+<p>Use decimal, 0x hexadecimal, 0b binary or a label. A semicolon starts a comment. Select <b>Edit assembly</b> to change the program and <b>Assemble &amp; load</b> to clear RAM and load it. Reset preserves memory. The trace download keeps the last 512 clocks and the current state.</p>
+<div id="isa"><div><code>0 &nbsp; NOP</code><span>No operation</span></div><div><code>1 &nbsp; LDI k</code><span>A ← k</span></div><div><code>2 &nbsp; LOAD p</code><span>A ← RAM[p]</span></div><div><code>3 &nbsp; STORE p</code><span>RAM[p] ← A</span></div><div><code>4 &nbsp; ADD p</code><span>A ← A + RAM[p]</span></div><div><code>5 &nbsp; SUB p</code><span>A ← A − RAM[p]</span></div><div><code>6 &nbsp; AND k</code><span>A ← A AND k</span></div><div><code>7 &nbsp; OR k</code><span>A ← A OR k</span></div><div><code>8 &nbsp; XOR k</code><span>A ← A XOR k</span></div><div><code>9 &nbsp; LDX k</code><span>X ← k</span></div><div><code>A &nbsp; DEX</code><span>X ← X − 1</span></div><div><code>B &nbsp; JMP p</code><span>Jump to p</span></div><div><code>C &nbsp; JZ p</code><span>Jump if zero</span></div><div><code>D &nbsp; JC p</code><span>Jump if carry</span></div><div><code>E &nbsp; OUT</code><span>Write A to port</span></div><div><code>F &nbsp; HALT</code><span>Stop until reset</span></div></div><p>k is a byte and p is an address. ADD, SUB, DEX and the three logic operations update Z (zero), C (carry) and N (bit 7). On subtraction, C = 1 means no borrow. Logic clears C. All other instructions preserve the flags.</p></section>
+</div><a class="next" href="plant-watering.html">Next project &nbsp; / &nbsp; Automated plant watering →</a></main><footer id="contact"><div class="wrap"><small>Contact / Clifton, NJ</small><h2>Get in touch</h2>
 <p>I’m looking for a Summer 2027 electrical engineering internship, especially in hardware testing, embedded systems or RF.</p>
 <div class="links"><a href="mailto:molhmalasri7@gmail.com">molhmalasri7@gmail.com</a><a href="https://github.com/Molhm01">GitHub ↗</a><a href="https://www.linkedin.com/in/molhm-alasri/">LinkedIn ↗</a><a href="Molhm_Alasri_Resume.pdf">Résumé (PDF) ↗</a></div></div></footer>
 </body></html>

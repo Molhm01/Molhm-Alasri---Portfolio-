@@ -1,0 +1,32 @@
+<section id="console" aria-label="MA-8 debugger">
+<div class="bar">
+<select id="sample" aria-label="Example program"></select>
+<div class="tools"><button id="run">Run</button><button id="step" title="Finish the current instruction">Step</button><button id="tick" title="Advance one rising edge">Clock +1</button><button id="reset" title="Reset CPU, keep RAM">Reset</button></div>
+<div class="state" aria-live="polite"><span id="mode"></span><span id="count"></span></div>
+</div>
+<div class="sections">
+<section class="code">
+<div class="tabline"><button class="active" id="romBtn">Program ROM</button><button id="editBtn">Edit assembly</button></div>
+<div id="listing"><table><thead><tr><th>PC</th><th>Word</th><th>Instruction</th></tr></thead><tbody id="rom"></tbody></table></div>
+<div id="editing" hidden><textarea id="source" spellcheck="false" aria-label="MA-8 assembly source" autocapitalize="off"></textarea>
+<div class="editfoot"><button id="assemble">Assemble &amp; load</button><button id="save">Save .asm</button></div></div>
+</section>
+<section class="regs">
+<div class="tabline">Register file <span>HEX</span></div>
+<div id="registers"></div>
+<div id="flags"></div>
+<div class="tabline">Output port <span id="dec"></span></div>
+<div id="lamps"></div>
+<div id="out" aria-label="Output stream"></div>
+</section>
+<section class="data">
+<div class="tabline"><button id="logBtn" class="active">Trace</button><button id="ramBtn">RAM</button><button id="signalBtn">Signals</button></div>
+<div id="log"></div>
+<div id="memory" hidden></div>
+<div id="signals" hidden></div>
+</section>
+</div>
+<div class="status"><span id="note" role="status"></span><button id="export">Trace ↓</button></div>
+<div id="scope"><div class="tabline">Timing diagram <span id="range"></span></div><div id="plot"></div></div>
+<noscript>Enable JavaScript to step through the circuit.</noscript>
+</section>

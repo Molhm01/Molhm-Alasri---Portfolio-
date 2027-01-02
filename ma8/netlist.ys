@@ -1,0 +1,7 @@
+read_verilog rtl/ma8.v
+synth -top ma8 -flatten -noabc
+dffunmap
+simplemap
+check -assert
+write_json build/net.json
+stat

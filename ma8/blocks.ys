@@ -1,0 +1,10 @@
+read_verilog rtl/ma8.v rtl/system.v
+hierarchy -check -top ma8_system
+proc
+opt
+check -assert
+show -format dot -prefix build/full -width full_adder
+show -format dot -prefix build/nibble -width add4
+show -format dot -prefix build/alu -width alu8
+show -format dot -prefix build/cpu -width ma8
+show -format dot -prefix build/system -width ma8_system

@@ -1,0 +1,11 @@
+; Output one ASCII byte at a time.
+LDI 72
+OUT
+LDI 69
+OUT
+LDI 76
+OUT
+OUT
+LDI 79
+OUT
+HALT

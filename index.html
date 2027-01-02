@@ -13,20 +13,19 @@
 <div><small><i></i> Seeking a Summer 2027 internship</small>
 <h1>Molhm Alasri</h1>
 <div class="role">Electrical Engineering <em>/</em> NJIT</div>
-<p>I build and test electronic systems. I’ve decoded aircraft signals and built a sensor-controlled pump. Now I’m working on the arithmetic circuits for an 8-bit CPU.</p>
+<p>I build and test electronic systems. I’ve decoded aircraft signals and built a sensor-controlled pump. My MA-8 project lets you step through an 8-bit processor one clock at a time.</p>
 <div class="actions"><a class="button" href="#work">Explore projects ↓</a><a class="plain" href="https://github.com/Molhm01">GitHub ↗</a></div>
 </div>
-<figure><div class="radar"><div class="sweep"></div><img width="500" height="460" src="scope.svg" alt="Illustration of aircraft tracks on a radio receiver display"></div>
-<figcaption>ADS-B / illustrative display <button hidden type="button" id="motion">Pause sweep</button></figcaption></figure>
+<figure style="min-width:0"><a href="ma-8.html#console"><img style="width:100%;display:block;border-radius:7px" src="ma8/evidence/addition.png" alt="MA-8 debugger after adding 5 and 3 in 21 clock cycles"></a><figcaption>MA-8 / Addition trace · 21 clocks <a href="ma-8.html#console">Run the CPU ↗</a></figcaption></figure>
 </div></section>
 <div class="wrap facts"><div><b>30+</b> custom PCs built</div><div><b>100+</b> hardware repairs</div><div><b>May 2029</b> expected graduation</div></div>
 <section id="work" class="wrap block"><small>Engineering portfolio</small><h2>Selected projects</h2><div class="cards">
 <a class="card" href="ads-b.html"><div class="photo p0"><img loading="lazy" src="uploads/media-1786347848239-c0vq.webp" alt="Aircraft map and receiver dashboard"></div>
 <div class="copy"><small>01 / RF & signal processing</small><h3>ADS-B radio receiver</h3><p>I wrote a Python decoder and checked its output against dump1090 using the same aircraft radio recordings.</p>
 <div class="stack">Python / NumPy / RTL-SDR</div><strong>View project <span>→</span></strong></div></a>
-<a class="card" href="ma-8.html"><div class="photo cpu-preview"><img loading="lazy" src="ma8-preview.svg" alt="One-bit half adder with separate sum and carry outputs"></div>
-<div class="copy"><small>02 / Digital logic · In progress</small><h3>MA-8 · 8-bit CPU</h3><p>My first circuit gave the wrong answer for 1 + 0. I traced the error to the output wiring. Try the corrected half adder with all four input pairs.</p>
-<div class="stack">CircuitVerse / XOR / AND</div><strong>Try the half adder <span>→</span></strong></div></a>
+<a class="card" href="ma-8.html"><div class="photo"><img style="object-fit:contain;background:#0b121a" loading="lazy" src="ma8/evidence/fibonacci.png" alt="MA-8 processor showing twelve Fibonacci numbers"></div>
+<div class="copy"><small>02 / Computer architecture</small><h3>MA-8 · 8-bit CPU</h3><p>Run a Fibonacci loop on a 16-instruction CPU. Step through the registers, inspect RAM and follow the output on a clock trace.</p>
+<div class="stack">Verilog / Yosys / Verilator</div><strong>Run the processor <span>→</span></strong></div></a>
 <a class="card" href="plant-watering.html"><div class="photo p1"><img loading="lazy" src="uploads/media-1786348171358-f8lq.webp" alt="CAD view of the enclosure and mounted electronics"></div>
 <div class="copy"><small>03 / Embedded systems</small><h3>Automated plant watering</h3><p>I tested four sampling intervals and traced erratic sensor readings to a faulty Arduino input.</p>
 <div class="stack">C++ / Arduino / SolidWorks</div><strong>View project <span>→</span></strong></div></a><a class="card" href="internship-agent.html"><div class="photo p2"><img loading="lazy" src="uploads/pasted-1786785310441-0.png" alt="Internship Pilot project homepage"></div>

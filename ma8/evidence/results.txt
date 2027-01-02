@@ -1,0 +1,10 @@
+PASS half adder 4/4, full adder 8/8, ALU 327680/327680 (result and C/Z/N)
+PASS reset suppresses pending store
+PASS addition 21 clocks, OUT = 8
+PASS fibonacci 411 clocks, OUT = 0 1 1 2 3 5 8 13 21 34 55 89
+PASS borrow 30 clocks, OUT = 255 0
+PASS logic 24 clocks, OUT = 12 204 51
+PASS hello 30 clocks, OUT = 72 69 76 76 79
+PASS multiply 87 clocks, OUT = 42
+PASS 41 programs, 6883 instructions, 16/16 opcodes vs independent ISA model
+PASS 20813 clock samples matched Verilator across 18 signals each
